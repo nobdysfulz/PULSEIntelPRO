@@ -1,0 +1,458 @@
+---
+title: 'Tasks & To-Dos'
+description: 'Manage your daily tasks and to-dos efficiently'
+icon: 'list-check'
+---
+
+## Overview
+
+The Tasks feature in PULSEIntelPRO helps you organize, prioritize, and complete your daily activities. With AI-powered suggestions and smart automation, you'll never miss an important task.
+
+<Info>
+  Tasks automatically sync with your calendar and integrate with your goals for seamless workflow management.
+</Info>
+
+## Creating Tasks
+
+### Manual Task Creation
+
+<Steps>
+  <Step title="Open Task Manager">
+    Navigate to **To-Do** in the main menu or press `Ctrl+N`
+  </Step>
+
+  <Step title="Add Task Details">
+    Fill in the task information:
+    - **Title**: Brief description of the task
+    - **Description**: Detailed notes (optional)
+    - **Due Date**: When the task should be completed
+    - **Priority**: High, Medium, or Low
+    - **Category**: Sales, Marketing, Admin, etc.
+    - **Assignee**: Team member (if delegating)
+  </Step>
+
+  <Step title="Add Context">
+    Enhance your task with additional context:
+    - Link to related goals
+    - Attach files or documents
+    - Add relevant contacts
+    - Set reminders
+  </Step>
+
+  <Step title="Save Task">
+    Click "Create Task" to add it to your list
+  </Step>
+</Steps>
+
+### AI-Generated Tasks
+
+Let AI create tasks for you based on your goals:
+
+<CodeGroup>
+```javascript From Goals
+// AI automatically breaks down goals into tasks
+Goal: "Increase Q4 revenue by 20%"
+
+AI-Generated Tasks:
+→ Identify top 10 prospects for outreach
+→ Schedule 15 discovery calls this week
+→ Prepare proposal templates
+→ Follow up with existing pipeline
+→ Conduct competitive analysis
+```
+
+```javascript From Meetings
+// AI extracts action items from meetings
+Meeting: "Client Discovery Call"
+
+AI-Generated Tasks:
+→ Send proposal by Friday
+→ Schedule technical demo
+→ Connect with procurement team
+→ Research client's competitors
+```
+
+```javascript From Emails
+// AI suggests tasks from email content
+Email: "Can you send pricing info?"
+
+AI-Suggested Task:
+→ Send pricing information to [Contact Name]
+  Priority: High
+  Due: Today
+```
+</CodeGroup>
+
+## Task Organization
+
+### Task Views
+
+<Tabs>
+  <Tab title="List View">
+    **List View**
+
+    Traditional task list with filters and sorting:
+    - Group by priority, date, or category
+    - Multi-select for batch operations
+    - Quick inline editing
+    - Drag-and-drop reordering
+  </Tab>
+
+  <Tab title="Board View">
+    **Kanban Board**
+
+    Visual task management with columns:
+    - To Do
+    - In Progress
+    - Blocked
+    - Completed
+
+    Drag tasks between columns to update status
+  </Tab>
+
+  <Tab title="Calendar View">
+    **Calendar Integration**
+
+    See tasks on your calendar:
+    - Day, week, or month view
+    - Drag to reschedule
+    - Color-coded by category
+    - Time blocking support
+  </Tab>
+
+  <Tab title="Timeline View">
+    **Gantt Timeline**
+
+    Project-style timeline for complex tasks:
+    - Dependencies and relationships
+    - Duration and milestones
+    - Resource allocation
+    - Critical path visualization
+  </Tab>
+</Tabs>
+
+### Task Priorities
+
+Set appropriate priority levels:
+
+<CardGroup cols={3}>
+  <Card title="High Priority" icon="circle-exclamation" color="#ef4444">
+    Urgent tasks requiring immediate attention
+    - Deadlines today or overdue
+    - Critical for goal achievement
+    - Blocking other tasks
+  </Card>
+
+  <Card title="Medium Priority" icon="circle" color="#f59e0b">
+    Important but not urgent
+    - Due within the next few days
+    - Regular workflow tasks
+    - Supporting activities
+  </Card>
+
+  <Card title="Low Priority" icon="circle" color="#10b981">
+    Nice to have, can be deferred
+    - No immediate deadline
+    - Background activities
+    - Long-term improvements
+  </Card>
+</CardGroup>
+
+## Task Management Features
+
+### Subtasks
+
+Break complex tasks into smaller steps:
+
+```
+Main Task: "Prepare Q4 Presentation"
+  ├─ Subtask 1: Gather Q3 performance data
+  ├─ Subtask 2: Create slide deck outline
+  ├─ Subtask 3: Design visualizations
+  ├─ Subtask 4: Write speaker notes
+  └─ Subtask 5: Review with team
+```
+
+### Recurring Tasks
+
+Set up tasks that repeat automatically:
+
+- Daily (e.g., "Review priority tasks")
+- Weekly (e.g., "Team sync meeting prep")
+- Monthly (e.g., "Submit expense report")
+- Custom patterns (e.g., "Every 2 weeks on Monday")
+
+<Tip>
+  Recurring tasks are perfect for habits and routine activities you want to maintain.
+</Tip>
+
+### Task Templates
+
+Create reusable task templates for common workflows:
+
+<AccordionGroup>
+  <Accordion title="Sales Call Preparation">
+    - Research prospect company
+    - Review previous interactions
+    - Prepare discovery questions
+    - Set up demo environment
+    - Send calendar invite
+  </Accordion>
+
+  <Accordion title="Content Creation">
+    - Define topic and keywords
+    - Research competitors
+    - Create outline
+    - Write first draft
+    - Edit and proofread
+    - Design visuals
+    - Schedule publication
+  </Accordion>
+
+  <Accordion title="Deal Closing">
+    - Send final proposal
+    - Schedule contract review
+    - Prepare negotiation points
+    - Coordinate with legal
+    - Set up implementation kickoff
+  </Accordion>
+</AccordionGroup>
+
+## Smart Features
+
+### AI Task Suggestions
+
+PULSEIntelPRO's AI analyzes your patterns and suggests tasks:
+
+- **Best Time Recommendations**: When to schedule tasks based on your productivity patterns
+- **Duration Estimates**: Predicted time needed based on similar tasks
+- **Priority Suggestions**: AI-recommended priorities based on goals and deadlines
+- **Related Tasks**: Suggestions for related activities you might have missed
+
+### Task Automation
+
+Automate routine task management:
+
+<Check>Auto-assignment based on task type</Check>
+<Check>Automatic status updates from integrations</Check>
+<Check>Smart reminders based on priority</Check>
+<Check>Auto-create follow-up tasks</Check>
+<Check>Sync with calendar events</Check>
+
+### Task Dependencies
+
+Link related tasks to manage complex workflows:
+
+```mermaid
+graph LR
+    A[Prospect Research] --> B[Initial Outreach]
+    B --> C[Discovery Call]
+    C --> D[Send Proposal]
+    D --> E[Follow-up]
+    E --> F[Close Deal]
+```
+
+<Info>
+  When a task is blocked by dependencies, it's automatically flagged and you'll be notified when dependencies are completed.
+</Info>
+
+## Collaboration
+
+### Assigning Tasks
+
+Delegate tasks to team members:
+
+1. Open task details
+2. Click "Assign to"
+3. Select team member
+4. Add instructions or notes
+5. Set notification preferences
+
+Assignees receive notifications and the task appears in their task list.
+
+### Task Comments
+
+Collaborate on tasks with comments:
+
+- Ask questions or provide updates
+- @mention team members
+- Attach files or screenshots
+- Track conversation history
+
+### Task Sharing
+
+Share tasks externally:
+
+- Generate shareable links
+- Set view or edit permissions
+- Track external access
+- Revoke access anytime
+
+## Integrations
+
+Tasks integrate seamlessly with:
+
+<CardGroup cols={2}>
+  <Card title="Calendar" icon="calendar" href="/integrations/google">
+    Tasks appear on your calendar with time blocking
+  </Card>
+
+  <Card title="Email" icon="envelope" href="/integrations/google-workspace">
+    Create tasks from emails, send task updates
+  </Card>
+
+  <Card title="CRM" icon="users" href="/settings/crm">
+    Link tasks to contacts and deals
+  </Card>
+
+  <Card title="Slack" icon="slack" href="/integrations/overview">
+    Get task notifications and create tasks from Slack
+  </Card>
+</CardGroup>
+
+## Filters and Search
+
+Find tasks quickly with powerful filters:
+
+### Quick Filters
+
+- **My Tasks**: Tasks assigned to you
+- **Today**: Due today
+- **This Week**: Due within 7 days
+- **Overdue**: Past due date
+- **High Priority**: Priority marked as high
+- **Completed**: Finished tasks
+
+### Advanced Search
+
+Search by multiple criteria:
+
+```
+title:proposal priority:high due:this-week assignee:me category:sales
+```
+
+Supported search operators:
+- `title:` - Task title
+- `description:` - Task description
+- `priority:` - high, medium, low
+- `due:` - today, tomorrow, this-week, etc.
+- `assignee:` - me, team member name
+- `category:` - category name
+- `status:` - todo, in-progress, completed
+
+## Task Analytics
+
+Track your productivity with task analytics:
+
+### Personal Metrics
+
+- Completion rate
+- Average time to complete
+- Tasks by priority
+- Category distribution
+- Productivity trends
+
+### Team Metrics
+
+- Team completion rates
+- Workload distribution
+- Bottleneck identification
+- Collaboration patterns
+
+<Card title="View Detailed Analytics" icon="chart-bar" href="/features/dashboard">
+  Access comprehensive task analytics in your dashboard
+</Card>
+
+## Mobile App
+
+Manage tasks on the go:
+
+- Create and edit tasks
+- Quick capture with voice input
+- Offline mode with sync
+- Location-based reminders
+- Widget for quick access
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Daily Task Review" icon="sun">
+    Start each day by:
+    1. Reviewing high-priority tasks
+    2. Checking overdue items
+    3. Planning your schedule
+    4. Setting 3-5 must-complete tasks
+  </Accordion>
+
+  <Accordion title="Task Sizing" icon="ruler">
+    - Break large tasks into 1-2 hour chunks
+    - Use subtasks for complex work
+    - Set realistic due dates
+    - Leave buffer time for unexpected work
+  </Accordion>
+
+  <Accordion title="Priority Management" icon="sort">
+    - Limit high-priority tasks to 3-5 per day
+    - Use "urgent vs. important" framework
+    - Review priorities weekly
+    - Don't let low-priority tasks accumulate
+  </Accordion>
+
+  <Accordion title="Task Hygiene" icon="broom">
+    - Archive or delete completed tasks monthly
+    - Review and update recurring tasks
+    - Clean up unused templates
+    - Reassign or cancel stale tasks
+  </Accordion>
+</AccordionGroup>
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+N` | New task |
+| `Ctrl+Enter` | Save task |
+| `Space` | Toggle task complete |
+| `/` | Filter tasks |
+| `Ctrl+F` | Search tasks |
+| `p` | Set priority |
+| `d` | Set due date |
+| `a` | Assign task |
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Tasks not syncing with calendar">
+    - Check calendar integration in Settings
+    - Verify permissions are granted
+    - Refresh calendar sync
+    - Try disconnecting and reconnecting
+  </Accordion>
+
+  <Accordion title="Reminders not working">
+    - Check notification settings in browser
+    - Verify email notifications are enabled
+    - Check spam folder for task emails
+    - Ensure app has notification permissions
+  </Accordion>
+
+  <Accordion title="Cannot assign tasks to team members">
+    - Verify team member has accepted invitation
+    - Check you have permission to assign tasks
+    - Ensure team member's account is active
+  </Accordion>
+</AccordionGroup>
+
+## Related Features
+
+<CardGroup cols={3}>
+  <Card title="Goals" icon="bullseye" href="/features/goals">
+    Link tasks to your goals
+  </Card>
+  <Card title="Calendar" icon="calendar" href="/integrations/google">
+    View tasks on calendar
+  </Card>
+  <Card title="AI Agents" icon="robot" href="/ai/agents">
+    Automate task creation
+  </Card>
+</CardGroup>

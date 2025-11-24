@@ -1,0 +1,150 @@
+---
+title: 'API Endpoints'
+description: 'Complete API endpoint reference'
+icon: 'server'
+---
+
+## Contacts
+
+### List Contacts
+
+```bash
+GET /v1/contacts
+```
+
+Query parameters:
+- `page` - Page number (default: 1)
+- `limit` - Results per page (default: 50, max: 100)
+- `search` - Search query
+- `tag` - Filter by tag
+
+### Get Contact
+
+```bash
+GET /v1/contacts/:id
+```
+
+### Create Contact
+
+```bash
+POST /v1/contacts
+```
+
+Request body:
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "company": "Acme Corp",
+  "phone": "+1234567890"
+}
+```
+
+### Update Contact
+
+```bash
+PATCH /v1/contacts/:id
+```
+
+### Delete Contact
+
+```bash
+DELETE /v1/contacts/:id
+```
+
+## Goals
+
+### List Goals
+
+```bash
+GET /v1/goals
+```
+
+### Create Goal
+
+```bash
+POST /v1/goals
+```
+
+Request body:
+```json
+{
+  "name": "Q4 Revenue Target",
+  "type": "revenue",
+  "target": 500000,
+  "start_date": "2024-10-01",
+  "end_date": "2024-12-31"
+}
+```
+
+## Tasks
+
+### List Tasks
+
+```bash
+GET /v1/tasks
+```
+
+### Create Task
+
+```bash
+POST /v1/tasks
+```
+
+### Update Task
+
+```bash
+PATCH /v1/tasks/:id
+```
+
+## AI Agents
+
+### List Agents
+
+```bash
+GET /v1/agents
+```
+
+### Deploy Agent
+
+```bash
+POST /v1/agents
+```
+
+### Get Agent Status
+
+```bash
+GET /v1/agents/:id/status
+```
+
+## Webhooks
+
+### Create Webhook
+
+```bash
+POST /v1/webhooks
+```
+
+Request body:
+```json
+{
+  "url": "https://your-app.com/webhook",
+  "events": ["contact.created", "task.completed"],
+  "secret": "your_webhook_secret"
+}
+```
+
+## Available Webhook Events
+
+- `contact.created`
+- `contact.updated`
+- `contact.deleted`
+- `task.created`
+- `task.completed`
+- `goal.achieved`
+- `deal.closed`
+- `agent.completed`
+
+<Note>
+  This is a condensed reference. For complete API documentation with all endpoints, parameters, and examples, contact support or visit the API documentation portal.
+</Note>
