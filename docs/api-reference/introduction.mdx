@@ -1,0 +1,122 @@
+---
+title: 'API Introduction'
+description: 'Build with the PULSEIntelPRO API'
+icon: 'code'
+---
+
+## Overview
+
+The PULSEIntelPRO API allows you to programmatically access and manage your data, automate workflows, and build custom integrations.
+
+<Info>
+  API access is available on Professional and Enterprise plans. Contact sales for custom API needs.
+</Info>
+
+## Getting Started
+
+<Steps>
+  <Step title="Generate API Key">
+    1. Go to Settings → Security → API Keys
+    2. Click "Generate New Key"
+    3. Copy and securely store your key
+  </Step>
+
+  <Step title="Make Your First Request">
+    ```bash
+    curl -X GET https://api.pulseintel.pro/v1/contacts \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json"
+    ```
+  </Step>
+
+  <Step title="Handle Response">
+    ```json
+    {
+      "status": "success",
+      "data": [
+        {
+          "id": "cont_123",
+          "name": "John Doe",
+          "email": "john@example.com",
+          "company": "Acme Corp"
+        }
+      ]
+    }
+    ```
+  </Step>
+</Steps>
+
+## Base URL
+
+All API requests should be made to:
+
+```
+https://api.pulseintel.pro/v1
+```
+
+## Authentication
+
+Include your API key in the Authorization header:
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+<Warning>
+  Never share your API key or commit it to version control. Use environment variables.
+</Warning>
+
+## Rate Limits
+
+API rate limits by plan:
+
+| Plan | Requests/Hour | Requests/Day |
+|------|---------------|--------------|
+| Professional | 1,000 | 10,000 |
+| Enterprise | 10,000 | 100,000 |
+| Custom | Negotiable | Negotiable |
+
+## Response Format
+
+All responses follow this structure:
+
+```json
+{
+  "status": "success" | "error",
+  "data": { },
+  "message": "Optional message",
+  "meta": {
+    "pagination": { },
+    "rate_limit": { }
+  }
+}
+```
+
+## Error Handling
+
+HTTP status codes:
+
+| Code | Meaning |
+|------|---------|
+| 200 | Success |
+| 201 | Created |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 429 | Rate Limit Exceeded |
+| 500 | Server Error |
+
+## SDKs & Libraries
+
+Official SDKs available:
+
+- JavaScript/Node.js
+- Python
+- Ruby
+- PHP
+- Go
+
+<Card title="API Reference" icon="book" href="/api-reference/endpoints">
+  View complete API endpoint documentation
+</Card>

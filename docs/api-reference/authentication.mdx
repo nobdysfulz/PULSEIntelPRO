@@ -1,0 +1,89 @@
+---
+title: 'Authentication'
+description: 'Authenticate with the PULSEIntelPRO API'
+icon: 'key'
+---
+
+## API Keys
+
+API keys are used to authenticate all API requests.
+
+### Creating an API Key
+
+<Steps>
+  <Step title="Navigate to Settings">
+    Go to Settings → Security → API Keys
+  </Step>
+
+  <Step title="Generate Key">
+    Click "Generate New Key" and provide:
+    - Key name (for your reference)
+    - Permissions (read, write, delete)
+    - Expiration (optional)
+  </Step>
+
+  <Step title="Copy Key">
+    Copy the key immediately - you won't be able to see it again
+  </Step>
+
+  <Step title="Store Securely">
+    Save the key in a secure location (password manager, environment variable)
+  </Step>
+</Steps>
+
+## Using API Keys
+
+Include your API key in every request:
+
+```bash
+curl https://api.pulseintel.pro/v1/contacts \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+## Key Management
+
+### Rotating Keys
+
+Rotate keys regularly for security:
+
+1. Generate a new key
+2. Update your applications to use the new key
+3. Revoke the old key once migration is complete
+
+### Revoking Keys
+
+Revoke compromised keys immediately:
+
+1. Go to Settings → Security → API Keys
+2. Find the key to revoke
+3. Click "Revoke"
+
+<Warning>
+  Revoking a key immediately invalidates it. Update your applications first.
+</Warning>
+
+## Permissions
+
+Control what API keys can access:
+
+- **Read**: View data
+- **Write**: Create and update data
+- **Delete**: Remove data
+- **Admin**: Full access including settings
+
+<Tip>
+  Use the principle of least privilege - only grant permissions needed.
+</Tip>
+
+## OAuth 2.0
+
+For third-party integrations, use OAuth 2.0:
+
+```
+Authorization URL: https://api.pulseintel.pro/oauth/authorize
+Token URL: https://api.pulseintel.pro/oauth/token
+```
+
+<Card title="Contact Sales" href="mailto:enterprise@pulseintel.pro">
+  OAuth 2.0 is available for Enterprise customers building integrations
+</Card>

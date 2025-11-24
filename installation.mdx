@@ -1,0 +1,355 @@
+---
+title: 'Installation & Setup'
+description: 'Complete installation guide for PULSEIntelPRO'
+icon: 'download'
+---
+
+## Installation Options
+
+PULSEIntelPRO is available as a cloud-based SaaS platform and can also be self-hosted for enterprise customers.
+
+<Tabs>
+  <Tab title="Cloud (Recommended)">
+    ### Cloud Setup
+
+    The easiest way to get started with PULSEIntelPRO is through our cloud platform.
+
+    <Steps>
+      <Step title="Sign Up">
+        Visit [app.pulseintel.pro](https://app.pulseintel.pro) and create your account.
+      </Step>
+
+      <Step title="Choose Your Plan">
+        Select a plan that fits your needs:
+        - **Starter**: Perfect for individuals and small teams
+        - **Professional**: Advanced features for growing teams
+        - **Enterprise**: Full customization and dedicated support
+      </Step>
+
+      <Step title="Complete Onboarding">
+        Follow the guided setup wizard to configure your workspace.
+      </Step>
+    </Steps>
+
+    <Check>No installation required - start using immediately!</Check>
+  </Tab>
+
+  <Tab title="Self-Hosted">
+    ### Self-Hosted Installation
+
+    For enterprise customers who need full control over their data and infrastructure.
+
+    <Warning>
+      Self-hosted installation requires technical expertise and is only available for Enterprise plan customers.
+    </Warning>
+
+    #### Prerequisites
+
+    - Node.js 18.x or higher
+    - PostgreSQL 14.x or higher
+    - Redis 6.x or higher
+    - Minimum 4GB RAM, 20GB storage
+    - SSL certificate for your domain
+
+    #### Installation Steps
+
+    <Steps>
+      <Step title="Clone Repository">
+        ```bash
+        git clone https://github.com/pulseintel/pulseintel-pro.git
+        cd pulseintel-pro
+        ```
+      </Step>
+
+      <Step title="Install Dependencies">
+        ```bash
+        npm install
+        ```
+      </Step>
+
+      <Step title="Configure Environment">
+        Create a `.env` file with your configuration:
+
+        ```bash
+        # Database
+        DATABASE_URL=postgresql://user:password@localhost:5432/pulseintel
+
+        # Redis
+        REDIS_URL=redis://localhost:6379
+
+        # Base44 SDK
+        BASE44_API_KEY=your_api_key_here
+
+        # Security
+        JWT_SECRET=your_secret_here
+        SESSION_SECRET=your_session_secret
+
+        # Optional: OAuth Credentials
+        GOOGLE_CLIENT_ID=
+        GOOGLE_CLIENT_SECRET=
+        MICROSOFT_CLIENT_ID=
+        MICROSOFT_CLIENT_SECRET=
+        ```
+      </Step>
+
+      <Step title="Run Database Migrations">
+        ```bash
+        npm run db:migrate
+        ```
+      </Step>
+
+      <Step title="Build Application">
+        ```bash
+        npm run build
+        ```
+      </Step>
+
+      <Step title="Start Server">
+        ```bash
+        npm start
+        ```
+
+        The application will be available at `http://localhost:3000`
+      </Step>
+    </Steps>
+
+    #### Production Deployment
+
+    For production deployments, we recommend:
+    - Using a process manager like PM2
+    - Setting up a reverse proxy (nginx/Apache)
+    - Configuring SSL/TLS certificates
+    - Setting up automated backups
+    - Monitoring and logging solutions
+
+    <Info>
+      Contact our enterprise support team at enterprise@pulseintel.pro for deployment assistance.
+    </Info>
+  </Tab>
+
+  <Tab title="Docker">
+    ### Docker Deployment
+
+    Deploy PULSEIntelPRO using Docker containers.
+
+    #### Using Docker Compose
+
+    <Steps>
+      <Step title="Create docker-compose.yml">
+        ```yaml
+        version: '3.8'
+
+        services:
+          app:
+            image: pulseintel/pulseintel-pro:latest
+            ports:
+              - "3000:3000"
+            environment:
+              - DATABASE_URL=postgresql://postgres:password@db:5432/pulseintel
+              - REDIS_URL=redis://redis:6379
+              - BASE44_API_KEY=${BASE44_API_KEY}
+            depends_on:
+              - db
+              - redis
+
+          db:
+            image: postgres:14
+            environment:
+              - POSTGRES_DB=pulseintel
+              - POSTGRES_PASSWORD=password
+            volumes:
+              - postgres_data:/var/lib/postgresql/data
+
+          redis:
+            image: redis:6
+            volumes:
+              - redis_data:/data
+
+        volumes:
+          postgres_data:
+          redis_data:
+        ```
+      </Step>
+
+      <Step title="Start Services">
+        ```bash
+        docker-compose up -d
+        ```
+      </Step>
+
+      <Step title="Access Application">
+        Navigate to `http://localhost:3000` in your browser
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## System Requirements
+
+### Minimum Requirements
+
+<CardGroup cols={2}>
+  <Card title="Browser Requirements" icon="browser">
+    - Chrome 90+ (recommended)
+    - Firefox 88+
+    - Safari 14+
+    - Edge 90+
+  </Card>
+
+  <Card title="Network Requirements" icon="wifi">
+    - Stable internet connection
+    - Minimum 5 Mbps download
+    - Minimum 1 Mbps upload
+  </Card>
+</CardGroup>
+
+### Recommended Specifications (Self-Hosted)
+
+<CodeGroup>
+```yaml Small Team (< 50 users)
+CPU: 4 cores
+RAM: 8GB
+Storage: 50GB SSD
+Database: PostgreSQL 14+
+Cache: Redis 6+
+```
+
+```yaml Medium Team (50-200 users)
+CPU: 8 cores
+RAM: 16GB
+Storage: 200GB SSD
+Database: PostgreSQL 14+ (replicated)
+Cache: Redis 6+ (cluster)
+Load Balancer: nginx/HAProxy
+```
+
+```yaml Enterprise (200+ users)
+CPU: 16+ cores
+RAM: 32GB+
+Storage: 500GB+ SSD
+Database: PostgreSQL 14+ (HA cluster)
+Cache: Redis 6+ (cluster)
+Load Balancer: nginx/HAProxy
+CDN: CloudFlare/AWS CloudFront
+```
+</CodeGroup>
+
+## Initial Configuration
+
+After installation, complete these initial configuration steps:
+
+<AccordionGroup>
+  <Accordion title="1. Admin Account Setup">
+    Create your admin account and configure basic settings:
+    - Set your organization name
+    - Upload your logo and branding
+    - Configure timezone and locale
+    - Set up notification preferences
+  </Accordion>
+
+  <Accordion title="2. Integration Setup">
+    Connect your essential integrations:
+    - Email (Gmail/Outlook)
+    - Calendar
+    - CRM systems
+    - Communication tools
+
+    See [Integrations](/integrations/overview) for detailed guides.
+  </Accordion>
+
+  <Accordion title="3. User Management">
+    Set up your team:
+    - Define user roles and permissions
+    - Invite team members
+    - Configure SSO (Enterprise)
+    - Set up user groups
+  </Accordion>
+
+  <Accordion title="4. Security Configuration">
+    Secure your installation:
+    - Enable 2FA
+    - Configure password policies
+    - Set up IP whitelisting (Enterprise)
+    - Configure audit logging
+
+    See [Security Settings](/settings/security) for details.
+  </Accordion>
+</AccordionGroup>
+
+## Post-Installation Checklist
+
+<Steps>
+  <Step title="Verify Installation">
+    - [ ] Application loads correctly
+    - [ ] Database connection successful
+    - [ ] Redis cache operational
+    - [ ] All services running
+  </Step>
+
+  <Step title="Configure Integrations">
+    - [ ] Email service connected
+    - [ ] Calendar synced
+    - [ ] OAuth providers configured
+    - [ ] Webhooks set up
+  </Step>
+
+  <Step title="Set Up Monitoring">
+    - [ ] Health checks configured
+    - [ ] Error logging enabled
+    - [ ] Performance monitoring active
+    - [ ] Backup system operational
+  </Step>
+
+  <Step title="Test Functionality">
+    - [ ] User registration works
+    - [ ] Login and authentication functional
+    - [ ] AI agents operational
+    - [ ] Integrations working
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Application won't start">
+    Check the following:
+    - Ensure all environment variables are set correctly
+    - Verify database connection string
+    - Check Redis connection
+    - Review logs for specific errors: `npm run logs`
+  </Accordion>
+
+  <Accordion title="Database connection errors">
+    - Verify PostgreSQL is running
+    - Check database credentials
+    - Ensure database exists: `psql -l`
+    - Check network connectivity
+  </Accordion>
+
+  <Accordion title="OAuth integration issues">
+    - Verify OAuth credentials are correct
+    - Check redirect URIs match exactly
+    - Ensure OAuth apps are enabled in provider console
+    - Verify SSL/TLS is properly configured
+  </Accordion>
+</AccordionGroup>
+
+## Getting Help
+
+<CardGroup cols={2}>
+  <Card title="Documentation" icon="book" href="/features/dashboard">
+    Browse our complete documentation
+  </Card>
+
+  <Card title="Enterprise Support" icon="headset" href="mailto:enterprise@pulseintel.pro">
+    Contact enterprise support
+  </Card>
+
+  <Card title="Community" icon="discord" href="https://discord.gg/pulseintel">
+    Join our community
+  </Card>
+
+  <Card title="GitHub Issues" icon="github" href="https://github.com/pulseintel/pulseintel-pro/issues">
+    Report technical issues
+  </Card>
+</CardGroup>

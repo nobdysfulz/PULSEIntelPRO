@@ -1,0 +1,457 @@
+---
+title: 'AI Agents'
+description: 'Deploy autonomous AI agents to automate workflows and complete tasks'
+icon: 'robot'
+---
+
+## Overview
+
+AI Agents are autonomous assistants that can execute complex workflows, make decisions, and complete tasks on your behalf. Think of them as virtual team members working 24/7 to support your sales and marketing efforts.
+
+<Note>
+  Agents operate within guardrails you set and can be supervised or fully autonomous depending on your preferences.
+</Note>
+
+## Agent Types
+
+<CardGroup cols={2}>
+  <Card title="Prospecting Agent" icon="magnifying-glass">
+    **Automates lead generation**
+    - Identifies potential customers
+    - Researches companies
+    - Finds decision makers
+    - Enriches contact data
+    - Scores leads
+  </Card>
+
+  <Card title="Outreach Agent" icon="envelope">
+    **Manages communication**
+    - Sends personalized emails
+    - Schedules follow-ups
+    - Responds to inquiries
+    - Nurtures relationships
+    - Tracks engagement
+  </Card>
+
+  <Card title="Research Agent" icon="book">
+    **Gathers intelligence**
+    - Company research
+    - Competitive analysis
+    - Market trends
+    - News monitoring
+    - Opportunity identification
+  </Card>
+
+  <Card title="Content Agent" icon="pen">
+    **Creates marketing materials**
+    - Blog posts and articles
+    - Social media content
+    - Email copy
+    - Sales collateral
+    - Presentations
+  </Card>
+
+  <Card title="Meeting Agent" icon="calendar">
+    **Handles scheduling**
+    - Books meetings
+    - Sends reminders
+    - Prepares agendas
+    - Takes notes
+    - Creates follow-up tasks
+  </Card>
+
+  <Card title="Data Agent" icon="database">
+    **Manages data quality**
+    - Cleans CRM data
+    - Enriches contacts
+    - Updates records
+    - Removes duplicates
+    - Validates information
+  </Card>
+</CardGroup>
+
+## Creating an Agent
+
+<Steps>
+  <Step title="Navigate to Agents">
+    Go to **Agents** in the main menu and click "Create Agent"
+  </Step>
+
+  <Step title="Choose Agent Type">
+    Select a template or build custom agent:
+    - Pre-built templates for common tasks
+    - Custom agents for unique workflows
+  </Step>
+
+  <Step title="Configure Agent">
+    Set agent parameters:
+
+    ```yaml
+    Agent Configuration:
+      Name: "Lead Nurture Agent"
+      Type: Outreach
+      Trigger: New lead added with tag "nurture"
+
+      Actions:
+        - Send welcome email immediately
+        - Wait 3 days
+        - Send case study if email opened
+        - Wait 7 days
+        - Schedule call if link clicked
+
+      Guardrails:
+        - Max 1 email per 3 days
+        - No emails on weekends
+        - Require approval for >$50K opportunities
+
+      Notifications:
+        - Daily summary report
+        - Alert on important responses
+        - Weekly performance metrics
+    ```
+  </Step>
+
+  <Step title="Test Agent">
+    Run in test mode before deploying:
+    - Simulate actions
+    - Review proposed changes
+    - Verify logic flow
+    - Check output quality
+  </Step>
+
+  <Step title="Deploy Agent">
+    Launch your agent and monitor performance
+  </Step>
+</Steps>
+
+## Agent Workflows
+
+### Simple Workflow Example
+
+```mermaid
+graph TD
+    A[New Lead Added] --> B{Lead Score > 70?}
+    B -->|Yes| C[Send Personalized Email]
+    B -->|No| D[Add to Nurture Campaign]
+    C --> E{Email Opened?}
+    E -->|Yes| F[Create Follow-up Task]
+    E -->|No| G[Wait 3 Days & Resend]
+    F --> H[Schedule Meeting]
+```
+
+### Complex Workflow Example
+
+Multi-agent collaboration:
+
+```
+Pipeline Management Workflow:
+
+1. Research Agent:
+   → Identifies companies matching ICP
+   → Enriches with market data
+   → Scores opportunity potential
+   → Passes to Outreach Agent
+
+2. Outreach Agent:
+   → Crafts personalized emails
+   → Sends at optimal times
+   → Tracks engagement
+   → Passes engaged leads to Meeting Agent
+
+3. Meeting Agent:
+   → Proposes meeting times
+   → Handles scheduling
+   → Sends prep materials
+   → Creates meeting notes
+   → Generates follow-up tasks
+
+4. Content Agent:
+   → Creates custom proposal
+   → Generates case studies
+   → Prepares presentation
+   → Delivers to salesperson
+```
+
+## Agent Supervision
+
+Choose your supervision level:
+
+<Tabs>
+  <Tab title="Fully Autonomous">
+    **Best for**: Routine, low-risk tasks
+
+    Agent operates independently:
+    - Makes decisions automatically
+    - Takes actions without approval
+    - Sends daily summary reports
+    - Alerts on exceptions only
+
+    <Warning>
+      Use for well-tested workflows with clear guardrails
+    </Warning>
+  </Tab>
+
+  <Tab title="Semi-Autonomous">
+    **Best for**: Important but predictable tasks
+
+    Agent requests approval for key actions:
+    - Executes routine tasks automatically
+    - Requests approval for important decisions
+    - Provides recommendations with context
+    - You can adjust and approve
+
+    <Info>
+      Balanced approach for most use cases
+    </Info>
+  </Tab>
+
+  <Tab title="Assisted">
+    **Best for**: Complex or high-stakes tasks
+
+    Agent suggests, you decide:
+    - Analyzes situation
+    - Provides recommendations
+    - Drafts content for review
+    - Executes only after approval
+
+    <Tip>
+      Ideal when learning to trust a new agent
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Agent Intelligence
+
+### Learning & Adaptation
+
+Agents improve over time by:
+
+- Analyzing what works and what doesn't
+- Learning from your feedback and corrections
+- Adapting to recipient responses
+- Optimizing timing and messaging
+- Refining targeting criteria
+
+### Personalization
+
+Agents personalize based on:
+
+- Recipient's industry and role
+- Previous interactions
+- Engagement history
+- Content preferences
+- Communication style
+- Time zone and schedule
+
+## Agent Management
+
+### Monitoring Performance
+
+Track agent effectiveness:
+
+<CardGroup cols={3}>
+  <Card title="Activity Metrics" icon="chart-line">
+    - Tasks completed
+    - Actions taken
+    - Time saved
+    - Efficiency rate
+  </Card>
+
+  <Card title="Outcome Metrics" icon="target">
+    - Goals achieved
+    - Conversion rates
+    - Revenue generated
+    - Pipeline created
+  </Card>
+
+  <Card title="Quality Metrics" icon="star">
+    - Accuracy rate
+    - Error frequency
+    - User satisfaction
+    - Response quality
+  </Card>
+</CardGroup>
+
+### Agent Dashboard
+
+Monitor all agents in one place:
+
+- Active agents and their status
+- Real-time activity feed
+- Performance summaries
+- Error alerts
+- Resource usage
+- Recommendations for optimization
+
+### Agent Optimization
+
+Improve agent performance:
+
+<AccordionGroup>
+  <Accordion title="A/B Testing" icon="flask">
+    Test different approaches:
+    - Email subject lines
+    - Message timing
+    - Content variations
+    - Call-to-action placement
+  </Accordion>
+
+  <Accordion title="Performance Analysis" icon="magnifying-glass-chart">
+    Review and analyze:
+    - What's working well
+    - Where agents struggle
+    - Bottlenecks in workflows
+    - Opportunities for improvement
+  </Accordion>
+
+  <Accordion title="Continuous Improvement" icon="arrows-rotate">
+    Regular optimization:
+    - Update agent rules
+    - Refine targeting
+    - Improve messaging
+    - Adjust guardrails
+  </Accordion>
+</AccordionGroup>
+
+## Agent Collaboration
+
+### Multi-Agent Orchestration
+
+Agents can work together:
+
+```
+Sales Pipeline Orchestration:
+
+Research Agent → Outreach Agent → Meeting Agent → Content Agent
+      ↓              ↓                ↓               ↓
+   Lead Data    Engagement        Scheduled      Proposal
+   Collection   Tracking          Meeting        Created
+```
+
+### Human-Agent Collaboration
+
+Work alongside agents:
+
+- Agents handle routine tasks
+- Humans focus on strategy and relationships
+- Seamless handoffs between agent and human
+- Agents prepare materials for human use
+- Humans provide feedback to improve agents
+
+## Agent Templates
+
+### Pre-Built Templates
+
+<AccordionGroup>
+  <Accordion title="New Lead Nurture">
+    **Workflow**:
+    1. Welcome email within 1 hour
+    2. Educational content day 3
+    3. Case study day 7
+    4. Demo offer day 14
+    5. Check-in day 21
+
+    **Success Rate**: 18% lead-to-meeting conversion
+  </Accordion>
+
+  <Accordion title="Inactive Contact Re-engagement">
+    **Workflow**:
+    1. Identify contacts with no activity >90 days
+    2. Research recent company news
+    3. Send personalized re-engagement email
+    4. Offer value (report, consultation, update)
+    5. Schedule follow-up if interested
+
+    **Success Rate**: 12% re-activation rate
+  </Accordion>
+
+  <Accordion title="Event Follow-up">
+    **Workflow**:
+    1. Thank you email within 24 hours
+    2. Share promised resources
+    3. Offer one-on-one meeting
+    4. Add to relevant nurture campaign
+    5. Schedule check-in in 2 weeks
+
+    **Success Rate**: 25% meeting booking rate
+  </Accordion>
+</AccordionGroup>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Start Small" icon="seedling">
+    - Begin with simple, low-risk agents
+    - Test thoroughly before full deployment
+    - Gradually increase autonomy
+    - Scale what works
+  </Accordion>
+
+  <Accordion title="Set Clear Guardrails" icon="shield">
+    - Define what agents can and cannot do
+    - Set approval thresholds
+    - Implement safety checks
+    - Monitor for policy compliance
+  </Accordion>
+
+  <Accordion title="Monitor Regularly" icon="eye">
+    - Review agent activity daily (at first)
+    - Check performance metrics weekly
+    - Analyze outcomes monthly
+    - Adjust based on results
+  </Accordion>
+
+  <Accordion title="Maintain Human Touch" icon="hand">
+    - Don't over-automate
+    - Keep important interactions human
+    - Use agents to enable, not replace
+    - Balance efficiency with authenticity
+  </Accordion>
+</AccordionGroup>
+
+## Agent Onboarding
+
+New to agents? Follow the onboarding flow:
+
+<Card title="Agent Onboarding" icon="graduation-cap" href="/AgentsOnboarding">
+  Complete interactive agent onboarding tutorial
+</Card>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Agent not triggering">
+    - Verify trigger conditions are met
+    - Check agent is active/enabled
+    - Review event logs for errors
+    - Ensure integrations are connected
+  </Accordion>
+
+  <Accordion title="Agent making mistakes">
+    - Review agent configuration
+    - Adjust confidence thresholds
+    - Provide corrective feedback
+    - Consider increasing supervision level
+  </Accordion>
+
+  <Accordion title="Performance below expectations">
+    - Analyze agent activity logs
+    - Compare with benchmarks
+    - Test different approaches
+    - Consider using different agent type
+  </Accordion>
+</AccordionGroup>
+
+## Related Features
+
+<CardGroup cols={3}>
+  <Card title="Personal Advisor" icon="user-tie" href="/ai/personal-advisor">
+    Get AI coaching and advice
+  </Card>
+  <Card title="Tasks" icon="list-check" href="/features/tasks">
+    Agents can create tasks
+  </Card>
+  <Card title="Goals" icon="bullseye" href="/features/goals">
+    Align agents with goals
+  </Card>
+</CardGroup>

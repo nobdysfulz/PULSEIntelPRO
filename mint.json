@@ -1,0 +1,144 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "PULSEIntelPRO",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/light.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#07C983",
+    "dark": "#0D9373",
+    "anchors": {
+      "from": "#0D9373",
+      "to": "#07C983"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Support",
+      "url": "mailto:support@pulseintel.pro"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Dashboard",
+    "url": "https://app.pulseintel.pro"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    },
+    {
+      "name": "Integrations",
+      "url": "integrations"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Community",
+      "icon": "discord",
+      "url": "https://discord.gg/pulseintel"
+    },
+    {
+      "name": "Blog",
+      "icon": "newspaper",
+      "url": "https://pulseintel.pro/blog"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Get Started",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "installation"
+      ]
+    },
+    {
+      "group": "Core Features",
+      "pages": [
+        "features/dashboard",
+        "features/tasks",
+        "features/goals",
+        "features/goal-planner",
+        "features/contacts",
+        "features/market"
+      ]
+    },
+    {
+      "group": "AI & Intelligence",
+      "pages": [
+        "ai/overview",
+        "ai/agents",
+        "ai/personal-advisor",
+        "ai/intelligence-survey",
+        "ai/support-agent"
+      ]
+    },
+    {
+      "group": "Content & Training",
+      "pages": [
+        "content/content-studio",
+        "content/roleplay",
+        "content/objections",
+        "content/market-packs"
+      ]
+    },
+    {
+      "group": "Settings & Configuration",
+      "pages": [
+        "settings/overview",
+        "settings/profile",
+        "settings/preferences",
+        "settings/security",
+        "settings/crm"
+      ]
+    },
+    {
+      "group": "Administration",
+      "pages": [
+        "admin/overview",
+        "admin/task-templates",
+        "admin/content-config",
+        "admin/user-management",
+        "admin/platform-metrics"
+      ]
+    },
+    {
+      "group": "API Documentation",
+      "pages": [
+        "api-reference/introduction",
+        "api-reference/authentication",
+        "api-reference/endpoints"
+      ]
+    },
+    {
+      "group": "Integrations",
+      "pages": [
+        "integrations/overview",
+        "integrations/google",
+        "integrations/google-workspace",
+        "integrations/microsoft",
+        "integrations/facebook",
+        "integrations/instagram",
+        "integrations/linkedin",
+        "integrations/zoom"
+      ]
+    },
+    {
+      "group": "Advanced",
+      "pages": [
+        "advanced/knowledge-base",
+        "advanced/usage-tracking",
+        "advanced/emergency-recovery"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "twitter": "https://twitter.com/pulseintel",
+    "linkedin": "https://www.linkedin.com/company/pulseintel",
+    "github": "https://github.com/pulseintel"
+  }
+}
